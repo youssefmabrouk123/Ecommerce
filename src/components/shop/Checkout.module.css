@@ -1,0 +1,102 @@
+.page {
+  padding-block: clamp(28px, 4vw, 56px) clamp(64px, 9vw, 120px);
+}
+.page h1 {
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem);
+}
+.empty {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-top: 28px;
+}
+.fields {
+  display: grid;
+  gap: 40px;
+}
+.fields fieldset {
+  display: grid;
+  gap: 20px;
+  border: 0;
+  padding: 0;
+}
+.fields legend {
+  margin-bottom: 14px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+/* hints of different lengths must not push one box lower than the other */
+.pair > * {
+  grid-template-rows: auto 1fr auto auto;
+  align-content: stretch;
+}
+.pair > :not(:has(small)) {
+  grid-template-rows: auto auto auto;
+  align-content: start;
+}
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--line);
+  cursor: pointer;
+}
+.choice[data-on='true'] {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  accent-color: var(--c1);
+}
+.choice > span {
+  display: grid;
+  line-height: 1.35;
+}
+.choice > span > span {
+  color: var(--quiet);
+}
+.summary {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 2.4vw, 30px);
+  background: var(--soft);
+  border-radius: 4px;
+}
+.summary h2 {
+  font-size: 1.6rem;
+}
+.summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.summary li > :last-child {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    position: static;
+  }
+}

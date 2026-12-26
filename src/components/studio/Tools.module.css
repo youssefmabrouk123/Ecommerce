@@ -1,0 +1,132 @@
+.framer {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.framer canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+}
+.framer canvas:active {
+  cursor: grabbing;
+}
+.side {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.slider {
+  display: grid;
+  width: 100%;
+}
+.slider > span {
+  font-weight: 600;
+}
+.slider small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+.tuner {
+  display: grid;
+  gap: 14px;
+}
+.tuner > button {
+  justify-self: start;
+  margin-top: 4px;
+}
+.retouch {
+  display: grid;
+  gap: 12px;
+}
+.brushes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 4px;
+  background-image: var(--stud);
+  background-size: 100%;
+  font-size: 1.7rem;
+}
+.swatch[aria-pressed='true'] {
+  background-image: none;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.cut {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--line);
+  font-weight: 600;
+}
+.cut[aria-pressed='true'] {
+  background: var(--c1);
+  color: var(--c5);
+}
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.zone {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  aspect-ratio: 1;
+  border: 3px solid var(--c1);
+  border-radius: 4px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.zone i {
+  background: var(--brick) var(--stud) center / 100% 100%;
+}
+.moves {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.moves > span {
+  font-size: 2.6rem;
+}
+.arrows {
+  display: grid;
+  grid-template-areas: '. up .' 'left . right' '. down .';
+}
+.arrows button {
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.arrows button:disabled {
+  opacity: 0.25;
+}
+@media (max-width: 520px) {
+  .framer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .editor {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 10px;
+  }
+  .arrows button {
+    width: 36px;
+    height: 40px;
+  }
+}

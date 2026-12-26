@@ -1,0 +1,15 @@
+.band {
+  background: var(--c2);
+  color: var(--on2);
+  padding-block: clamp(36px, 5vw, 60px);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px clamp(24px, 4vw, 56px);
+}
+.list li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}

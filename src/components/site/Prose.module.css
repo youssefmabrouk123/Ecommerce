@@ -1,0 +1,52 @@
+.page header {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(32px, 5vw, 60px);
+}
+.page h1 {
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem);
+}
+.page header p {
+  font-size: 1.1875rem;
+}
+.text {
+  display: grid;
+  gap: 14px;
+  max-width: 74ch;
+}
+.text h2 {
+  margin-top: 30px;
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.text h2:first-child {
+  margin-top: 0;
+}
+.text ul,
+.text ol {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.3em;
+  list-style: square;
+}
+.text ol {
+  list-style: decimal;
+}
+.text dl {
+  display: grid;
+}
+.text dl > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 210px) 1fr;
+  gap: 18px;
+  padding-block: 11px;
+  border-top: 2px solid var(--line);
+}
+.text dt {
+  font-weight: 600;
+}
+.text dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

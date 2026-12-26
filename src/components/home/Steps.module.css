@@ -1,0 +1,104 @@
+.title {
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 64px) clamp(16px, 2.4vw, 32px);
+}
+.steps > li {
+  grid-column: span 2;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.steps > .wide {
+  grid-column: span 3;
+}
+.visual {
+  height: clamp(230px, 31vw, 420px);
+  overflow: hidden;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.visual > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+}
+.steps h3 span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--c1);
+  color: var(--c5);
+  font-size: 1.6rem;
+}
+.card {
+  display: grid;
+  place-items: center;
+  background: var(--c2);
+  padding: 20px;
+}
+.ticket {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 340px);
+  padding: 26px 24px 24px;
+  background: var(--c5);
+  color: var(--on5);
+  border-radius: 4px;
+  rotate: -4deg;
+  font-weight: 500;
+}
+.ticket b {
+  font-size: clamp(2.7rem, 5.4vw, 4rem);
+  line-height: 0.8;
+}
+.trio {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0;
+  background: var(--c1);
+}
+.trio > img {
+  grid-row: 1 / -1;
+  height: 100%;
+}
+.trio > span {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.trio > span::after {
+  display: none;
+}
+.trio > span > img {
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .steps,
+  .steps > li,
+  .steps > .wide {
+    grid-column: 1 / -1;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual {
+    height: 74vw;
+  }
+  .card {
+    height: 56vw;
+  }
+}

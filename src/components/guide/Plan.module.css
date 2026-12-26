@@ -1,0 +1,81 @@
+.mini {
+  position: relative;
+  display: block;
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mini canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.cells {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+}
+.mini i {
+  background: rgb(255 255 255 / 0.78);
+}
+.mini i[data-done='true'] {
+  background: none;
+}
+.mini i[data-here='true'] {
+  background: var(--c3);
+}
+.dialog {
+  width: min(560px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+}
+.dialog::backdrop {
+  background: color-mix(in oklab, var(--c1) 72%, transparent);
+}
+.body {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.head h2 {
+  font-size: 1.9rem;
+}
+.map {
+  position: relative;
+  width: round(down, 100%, 50px);
+}
+.map button {
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  font-size: 1.6rem;
+}
+.map button span {
+  padding: 4px 5px 2px;
+  border-radius: 3px;
+  background: var(--paper);
+}
+.map button[data-done='false'] {
+  background: rgb(255 255 255 / 0.55);
+}
+.map button[data-done='true'] span {
+  background: var(--c1);
+  color: var(--c5);
+}
+.map button[data-here='true'] {
+  box-shadow:
+    inset 0 0 0 3px var(--c1),
+    inset 0 0 0 6px var(--c5);
+}

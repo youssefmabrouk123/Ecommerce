@@ -1,0 +1,40 @@
+{
+  "name": "fsifsa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boutique en ligne et atelier de montage pour des kits de portrait en briques",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "typo": "node outils/typographie.mts",
+    "mosaiques": "node outils/mosaiques.mts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "jspdf": "^4.2.1",
+    "next": "^16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

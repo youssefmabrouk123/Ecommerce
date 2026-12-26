@@ -1,0 +1,40 @@
+/* The render is 108 studs wide and 81 high; the mosaic starts at stud 50, row 15.5. */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 108 / 81;
+  isolation: isolate;
+  background: var(--wall);
+}
+.art {
+  position: absolute;
+  left: calc(100% * 50 / 108);
+  top: calc(100% * 15.5 / 81);
+  width: calc(100% * 50 / 108);
+  aspect-ratio: 1;
+  background: var(--c1);
+}
+.art > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.light,
+.gloss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* the light fades out, so the painted wall goes on around the picture */
+  mask-image: linear-gradient(to right, transparent, #000 34%, #000 95%, transparent), linear-gradient(transparent, #000 11%, #000 89%, transparent);
+  mask-composite: intersect;
+}
+.light {
+  mix-blend-mode: multiply;
+}
+.gloss {
+  mix-blend-mode: screen;
+}

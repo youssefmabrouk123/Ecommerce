@@ -1,0 +1,40 @@
+.offer {
+  background: var(--c5);
+  color: var(--on5);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+.picture {
+  position: sticky;
+  top: 100px;
+  display: grid;
+  gap: 14px;
+}
+.picture :global(.bricks) {
+  outline: 14px solid var(--c1);
+  margin: 14px;
+  width: round(down, calc(100% - 28px), 50px);
+}
+.buy {
+  display: grid;
+  gap: 26px;
+}
+.inside {
+  margin-bottom: 8px;
+}
+.list {
+  display: grid;
+  gap: 7px;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .picture {
+    position: static;
+  }
+}

@@ -1,0 +1,186 @@
+/* --m is the side of the mosaic; everything in the scene follows it */
+.hero {
+  --m: min(76vw, 41svh, 440px);
+  position: relative;
+  max-width: none;
+  background: var(--wall);
+  color: var(--on4);
+  overflow: clip;
+  display: grid;
+  gap: 16px;
+  padding-block: 6px 40px;
+}
+.hero :global(.btn.line) {
+  background: var(--wall);
+}
+.words {
+  display: contents;
+}
+.words h1 {
+  order: 1;
+  position: relative;
+  z-index: 1;
+  font-size: min(9.9vw, 3.4rem);
+}
+.scene {
+  order: 2;
+  position: relative;
+  height: calc(var(--m) * 1.17);
+}
+.label {
+  order: 3;
+  position: relative;
+  z-index: 1;
+}
+.actions {
+  order: 4;
+  margin-top: 4px;
+}
+.actions > * {
+  flex: 1 1 220px;
+}
+.lead {
+  order: 5;
+}
+.promise {
+  order: 6;
+}
+.lead {
+  font-size: 1.125rem;
+}
+.stage {
+  position: absolute;
+  width: calc(var(--m) * 2.16);
+  left: calc(50% - var(--m) * 1.5);
+  top: calc(var(--m) * -0.245);
+}
+.enter {
+  animation: rebuild 0.7s steps(25) both;
+}
+@keyframes rebuild {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The small card a museum puts next to a picture */
+.label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 7px 8px 9px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 4px 0 rgb(0 0 0 / 0.18);
+}
+.title {
+  display: grid;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.title span {
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+.arrows {
+  display: flex;
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+}
+.arrows button:active {
+  background: var(--soft);
+}
+.label fieldset {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  margin-inline: -7px 0;
+}
+.label fieldset > label {
+  flex: 1;
+}
+.label fieldset > label > span:first-of-type {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    --m: min(39vw, 60svh, 620px);
+    min-height: min(100svh - 68px, 860px);
+    padding-block: 28px 64px;
+    display: grid;
+    align-content: center;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .stage {
+    left: auto;
+    right: calc(max(0px, (100vw - 1240px) / 2) - var(--m) * 0.02);
+    top: calc(50% - var(--m) * 0.875);
+  }
+  .words {
+    position: relative;
+    display: grid;
+    gap: 20px;
+    max-width: 1240px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .words > * {
+    max-width: calc(100% - var(--m) * 1.1);
+  }
+  .words h1 {
+    font-size: clamp(3.6rem, 1.3rem + 5.3vw, 6rem);
+  }
+  .actions > * {
+    flex: 0 1 auto;
+  }
+  .lead {
+    font-size: 1.3125rem;
+    line-height: 1.42;
+    max-width: min(40ch, calc(100% - var(--m) * 1.1)) !important;
+  }
+  .lead,
+  .actions,
+  .promise {
+    order: 2;
+  }
+  .label {
+    position: absolute;
+    top: calc(50% + var(--m) * 0.53 + 14px);
+    right: calc(max(0px, (100vw - 1240px) / 2) + var(--m) * 0.108);
+    width: calc(var(--m) * 1.06);
+    grid-template-columns: 1fr auto auto;
+    padding-block: 6px;
+  }
+  .label fieldset {
+    grid-column: auto;
+    margin: 0;
+  }
+  .label fieldset > label {
+    flex: none;
+  }
+  .label fieldset > label > span:first-of-type {
+    width: 50px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  .label {
+    grid-template-columns: 1fr auto;
+  }
+  .label fieldset {
+    grid-column: 1 / -1;
+  }
+}

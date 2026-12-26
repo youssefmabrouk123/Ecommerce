@@ -1,0 +1,271 @@
+.guide {
+  display: grid;
+  /* the whole section stays in view, whatever the height of the screen */
+  grid-template-columns: clamp(340px, 100dvh - 260px, 640px) minmax(0, 1fr);
+  gap: 18px clamp(28px, 5vw, 72px);
+  align-items: start;
+  padding-block: 18px 48px;
+}
+.status {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 7px;
+}
+.status p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: none;
+  font-size: 0.9375rem;
+}
+.meter {
+  height: 14px;
+  border-radius: 3px;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--c3) var(--stud) left center / 14px 14px;
+  transition: width 0.3s;
+}
+.saving {
+  color: var(--quiet);
+}
+.saving[data-state='offline'] {
+  color: var(--bad);
+  font-weight: 600;
+}
+.board {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.head h1 {
+  font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem);
+  letter-spacing: 0;
+}
+.map {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.side {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.instruction {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 92px;
+}
+.brick {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+.brick b {
+  font-size: 3.6rem;
+}
+.instruction > p {
+  display: grid;
+  line-height: 1.25;
+}
+.instruction > p strong {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+}
+.instruction > p span {
+  font-size: 1.1875rem;
+}
+.review,
+.runs {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+}
+.runs strong {
+  font-size: 1.35rem;
+}
+.runs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.runs li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.runs li > span {
+  font-size: 2.3rem;
+}
+.runs li > b {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  font-size: 1.7rem;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+}
+.buttons {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+.buttons > :last-child {
+  min-height: 64px;
+  font-size: 1.1875rem;
+}
+.where {
+  color: var(--quiet);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.modes {
+  display: flex;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  overflow: hidden;
+}
+.modes button,
+.voice {
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 0.9688rem;
+}
+.modes button[aria-pressed='true'],
+.voice[aria-pressed='true'] {
+  background: var(--c1);
+  color: var(--c5);
+}
+.voice {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.prepare {
+  display: grid;
+  gap: 32px;
+  max-width: 760px;
+  padding-block: clamp(28px, 5vw, 64px) 72px;
+  justify-items: start;
+}
+.prepare h1,
+.bravo h1 {
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem);
+}
+.prepare > ol {
+  display: grid;
+  gap: 26px;
+}
+.prepare > ol > li {
+  display: grid;
+  gap: 6px;
+}
+.prepare h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+.bags {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.bags li {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.bags span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+.bags b {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+}
+
+.finished {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding-block: 24px 72px;
+}
+.trophy {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--wall);
+}
+.wall {
+  position: absolute;
+  width: 178%;
+  left: -73.6%;
+  top: -16.75%;
+}
+.bravo {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+@media (max-width: 900px) {
+  .guide,
+  .finished {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide {
+    gap: 12px;
+    padding-top: 10px;
+  }
+  /* the section never gets taller than what leaves room for the button */
+  .board {
+    width: min(100%, 100dvh - 390px);
+    min-width: min(100%, 290px);
+    margin: 0 auto 8px;
+    gap: 18px;
+  }
+  .instruction {
+    min-height: 68px;
+  }
+  .brick {
+    width: 64px;
+  }
+  .brick b {
+    font-size: 2.6rem;
+  }
+  .side {
+    gap: 12px;
+  }
+  .trophy {
+    margin-inline: calc(var(--edge) * -1);
+    border-radius: 0;
+  }
+}

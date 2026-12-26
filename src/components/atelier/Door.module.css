@@ -1,0 +1,81 @@
+.door,
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(32px, 7vw, 104px);
+  align-items: center;
+  min-height: calc(100dvh - 54px);
+  padding-block: 32px 72px;
+}
+.form {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.form h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3.8vw, 5rem);
+}
+.form :global(.field) {
+  width: min(100%, 440px);
+}
+.code {
+  height: 92px;
+  padding: 6px 18px 0;
+  font-size: 3.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.inline {
+  font-size: 1.35rem;
+}
+.card {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 11% 12%;
+  background: var(--wall) var(--stud) 0 0 / 34px 34px;
+  border-radius: 4px;
+}
+.card > * {
+  max-width: 430px;
+  border-radius: 6px;
+  rotate: -4deg;
+  box-shadow: 0 18px 26px rgb(0 0 0 / 0.26);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.picture {
+  padding: 12px;
+  background: var(--c1);
+  border-radius: 4px;
+}
+.picture > span {
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .door,
+  .inside {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 32px;
+    padding-top: 24px;
+  }
+  .picture {
+    max-width: 380px;
+    width: 100%;
+  }
+  .choices {
+    width: 100%;
+  }
+  .choices > * {
+    flex: 1 1 100%;
+  }
+  .form > :global(.btn) {
+    width: 100%;
+  }
+}

@@ -1,0 +1,66 @@
+.page {
+  padding-top: clamp(16px, 3vw, 40px);
+  min-height: calc(100dvh - 54px);
+  /* the workshop header is lower than the shop's */
+  --top: 54px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.bar p {
+  display: grid;
+  line-height: 1.25;
+}
+.bar button {
+  white-space: nowrap;
+}
+.problem {
+  position: fixed;
+  z-index: 11;
+  inset: auto 0 84px;
+  padding: 12px var(--edge);
+  max-width: none;
+  background: #fff;
+  border-top: 2px solid var(--bad);
+}
+.draft {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 4px;
+}
+.draft > div {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.draft p {
+  line-height: 1.35;
+}
+.dialog {
+  width: min(480px, 100vw - 24px);
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+}
+.dialog[open] {
+  display: grid;
+  gap: 16px;
+}
+.dialog::backdrop {
+  background: color-mix(in oklab, var(--c1) 72%, transparent);
+}
+.dialog h2 {
+  font-size: 1.7rem;
+  line-height: 1.1;
+}

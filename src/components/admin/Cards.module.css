@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  gap: 28px;
+  padding-block: 28px 64px;
+}
+.head {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.head h1 {
+  font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem);
+}
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.cell {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  .page {
+    display: block;
+    padding: 0;
+  }
+  .head,
+  :global(header) {
+    display: none !important;
+  }
+  .sheet {
+    box-sizing: border-box;
+    width: 210mm;
+    height: 296.8mm;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 13.4mm 20mm;
+    grid-template: repeat(5, 54mm) / 85mm 85mm;
+    gap: 0;
+    break-after: page;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+  /* hairlines to cut along */
+  .cell {
+    position: relative;
+    box-shadow: none;
+  }
+  .cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0.1mm solid #777;
+  }
+}
