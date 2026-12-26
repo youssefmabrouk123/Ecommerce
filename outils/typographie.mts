@@ -18,6 +18,7 @@ export function french(text: string): string {
     .replace(/« /g, `«${NBSP}`)
     .replace(/(?<![\d.,])(\d{1,3}) (\d{3})(?= \p{L}{2,}|[,.]|$)/gu, `$1${NBSP}$2`)
     .replace(/(^|\d) (cm|mm|DT|ans|heures|jours|briques|caractères|%)(?![\p{L}\p{N}])/gu, `$1${NBSP}$2`)
+    .replace(/(\d) à (?=\d)/g, `$1${NBSP}à${NBSP}`)
     .replace(/n° (?=\S|$)/g, `n°${NBSP}`)
     .replace(/(^|\d) × (\d|$)/g, `$1${NBSP}×${NBSP}$2`);
 }

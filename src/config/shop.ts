@@ -19,16 +19,16 @@ export const LIMITS = { perOrder: 10 } as const;
 /** Working days to change one's mind (Tunisian law 2000-83, article 30). */
 export const WITHDRAWAL_DAYS = 10;
 /** Working days announced for delivery. Adjust to your courier. */
-export const DELIVERY_DAYS = '2 à 4 jours ouvrables';
+export const DELIVERY_DAYS = '2 à 4 jours ouvrables';
 /** Announced building time, in hours, for one person. */
-export const BUILD_HOURS = '5 à 6 heures';
+export const BUILD_HOURS = '5 à 6 heures';
 export const MIN_AGE = 14;
 /** Side of the finished picture: 50 studs of 8 mm. */
 export const SIDE_CM = 40;
 
 /** What the box holds. Must match exactly what is shipped. */
 export const BOX = [
-  ['3 500 briques', 'cinq couleurs, 700 de chaque, en sachets numérotés de 1 à 5'],
+  ['3 500 briques', 'cinq couleurs, 700 de chaque, en sachets numérotés de 1 à 5'],
   ['1 plaque', '50 × 50 tenons, d’une seule pièce'],
   ['1 cadre noir', 'avec son crochet'],
   ['1 carte', 'avec votre code pour l’atelier en ligne'],

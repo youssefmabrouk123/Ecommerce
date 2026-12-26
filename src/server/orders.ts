@@ -71,6 +71,7 @@ interface OrderRow {
   payment: PaymentMethod;
   payment_status: OrderView['paymentStatus'];
   payment_ref: string | null;
+  payment_url: string;
   name: string;
   phone: string;
   email: string;
@@ -98,6 +99,7 @@ function toView(row: OrderRow): OrderView {
     status: row.status,
     payment: row.payment,
     paymentStatus: row.payment_status,
+    payUrl: (row.status === 'attente_paiement' && row.payment_url) || null,
     lines: linesOf(row.id),
     subtotal: row.subtotal,
     shipping: row.shipping,
@@ -178,7 +180,7 @@ export async function placeOrder(input: z.output<typeof orderSchema>): Promise<P
   if (card) {
     try {
       const started = await startPayment({ orderRef: ref, token, amount: total, name: input.name, phone: input.phone, email: input.email });
-      db.prepare('UPDATE orders SET payment_ref = ? WHERE id = ?').run(started.paymentRef, id);
+      db.prepare('UPDATE orders SET payment_ref = ?, payment_url = ? WHERE id = ?').run(started.paymentRef, started.url, id);
       payUrl = started.url;
     } catch (error) {
       setStatus(ref, 'annulee', 'Paiement par carte impossible à démarrer');

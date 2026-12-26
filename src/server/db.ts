@@ -23,6 +23,7 @@ const MIGRATIONS = [
     payment        TEXT NOT NULL,
     payment_status TEXT NOT NULL,
     payment_ref    TEXT,
+    payment_url    TEXT NOT NULL DEFAULT '',
     name           TEXT NOT NULL,
     phone          TEXT NOT NULL,
     email          TEXT NOT NULL DEFAULT '',

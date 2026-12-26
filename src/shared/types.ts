@@ -59,6 +59,8 @@ export interface OrderView {
   status: OrderStatus;
   payment: PaymentMethod;
   paymentStatus: PaymentStatus;
+  /** Where to finish a card payment, while the order waits for it. */
+  payUrl: string | null;
   lines: (CartLine & { unitPrice: number })[];
   subtotal: number;
   shipping: number;

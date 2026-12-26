@@ -68,7 +68,8 @@ describe('card payment', () => {
       webhook: 'https://boutique.test/api/payments/konnect',
       successUrl: `https://boutique.test/commande/${ref}?t=${token}`,
     });
-    expect(adminOrder(ref)).toMatchObject({ status: 'attente_paiement', paymentStatus: 'en_attente' });
+    // the same payment page stays reachable until it is paid
+    expect(adminOrder(ref)).toMatchObject({ status: 'attente_paiement', paymentStatus: 'en_attente', payUrl });
     expect(popLeft()).toBe(9);
   });
 
@@ -91,7 +92,7 @@ describe('card payment', () => {
     payments.get(paymentRef)!.receiverWallet = { id: 'wallet-1' };
     await Promise.all([settlePayment(paymentRef), settlePayment(paymentRef), refreshPayment(ref)]);
     const order = adminOrder(ref);
-    expect(order).toMatchObject({ paymentStatus: 'payee', status: 'confirmee' });
+    expect(order).toMatchObject({ paymentStatus: 'payee', status: 'confirmee', payUrl: null });
     expect(order.events.filter((e) => e.text === 'Paiement par carte reçu')).toHaveLength(1);
     expect(popLeft()).toBe(9);
   });

@@ -7,6 +7,7 @@ const show = (text: string) => text.replace(/\u00a0/g, '~');
 it('keeps French punctuation and numbers on the same line', () => {
   expect(show(french('Déjà la boîte ?'))).toBe('Déjà la boîte~?');
   expect(show(french('Un thème : « Zellige » !'))).toBe('Un thème~: «~Zellige~»~!');
+  expect(show(french('en 2 à 4 jours'))).toBe('en 2~à~4~jours');
   expect(show(french('2 500 briques, 40 × 40 cm, dès 14 ans'))).toBe('2~500~briques, 40~×~40~cm, dès 14~ans');
 });
 it('leaves code alone', () => {

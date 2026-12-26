@@ -90,6 +90,11 @@ export function OrderPage({ initial, token, seller }: { initial: OrderView; toke
               Entrer mon code
             </Link>
           )}
+          {waiting && order.payUrl && (
+            <a className="btn" href={order.payUrl}>
+              Payer par carte
+            </a>
+          )}
           {waiting && (
             <button
               type="button"
