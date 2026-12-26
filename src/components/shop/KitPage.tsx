@@ -74,7 +74,7 @@ export function KitPage({ shop }: { shop: ShopInfo }) {
               Voir ma photo en briques d’abord
             </Link>
           </div>
-          <BuyBox shop={shop} />
+          <BuyBox shop={shop} follow />
         </div>
       </section>
 

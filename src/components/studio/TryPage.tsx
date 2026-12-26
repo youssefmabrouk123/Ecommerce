@@ -67,7 +67,7 @@ function Order({ design, shop }: { design: Design; shop: ShopInfo }) {
           router.push('/panier');
         }}
       >
-        {left === 0 ? 'Épuisé' : inCart ? 'Voir le panier' : 'Commander ce coffret'}
+        {left === 0 ? 'Épuisé' : inCart ? 'Voir le panier' : 'Commander'}
       </button>
     </div>
   );

@@ -31,18 +31,5 @@
   font-size: 2.1rem;
 }
 .order button {
-  white-space: nowrap;
-}
-@media (max-width: 480px) {
-  .order button {
-    padding-inline: 16px;
-  }
-  .order p > span {
-    font-size: 1.8rem;
-  }
-}
-@media (min-width: 901px) {
-  .page {
-    padding-bottom: 0;
-  }
+  flex: none;
 }

@@ -11,7 +11,8 @@ import type { ShopInfo } from '@/shared/types';
 import { Quantity } from './Quantity';
 import s from './BuyBox.module.css';
 
-export function BuyBox({ shop }: { shop: ShopInfo }) {
+/** `follow`: on a phone, a small bar stands in for the button while it is out of sight. */
+export function BuyBox({ shop, follow = false }: { shop: ShopInfo; follow?: boolean }) {
   const [kit, setKit] = useKit();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(0);
@@ -21,12 +22,12 @@ export function BuyBox({ shop }: { shop: ShopInfo }) {
   const button = useRef<HTMLButtonElement>(null);
   const [away, setAway] = useState(false);
 
-  // on a phone the button starts below the fold: a small bar stands in for it
   useEffect(() => {
+    if (!follow) return;
     const watcher = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));
     watcher.observe(button.current!);
     return () => watcher.disconnect();
-  }, []);
+  }, [follow]);
   const add = () => {
     addToCart(kit.id, wanted);
     setAdded(wanted);

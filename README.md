@@ -52,7 +52,7 @@ Trois choix à connaître :
 Sur un serveur avec Docker, le domaine pointant déjà vers lui :
 
 ```bash
-git clone https://github.com/youssefmabrouk123/ecommerce.git && cd ecommerce
+git clone https://github.com/youssefmabrouk123/Ecommerce.git && cd Ecommerce
 cp .env.example .env         # remplissez SITE_URL, DOMAINE, SESSION_SECRET et ADMIN_PASSWORD
 docker compose up -d --build
 ```
